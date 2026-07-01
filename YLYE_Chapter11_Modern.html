@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 11 — Concierge &amp; Direct Care · Your License, Your Empire</title>
+</head>
+<body style="margin:0;background:#f4f3f0;">
+
+<!-- ============================================================= -->
+<!--  TEACHABLE INSTRUCTIONS                                       -->
+<!--  Open your lesson > add a "Code" / Custom HTML block, then    -->
+<!--  copy EVERYTHING between the two markers below into it.       -->
+<!--  (Do NOT copy the <!DOCTYPE>, <html>, <head> or <body> tags.) -->
+<!-- ============================================================= -->
+
+<!-- ========================== PASTE START ========================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.yle{
+  --gold:#C8A150;--gold-light:#E4C67E;--gold-deep:#9A7322;
+  --bg:#0C0C0E;--panel:#16161A;--panel-2:#1B1B21;--hair:rgba(255,255,255,.09);
+  --text:#EDEAE3;--muted:#9C988D;--faint:#6E6B63;--white:#FFFFFF;
+  --teal:#3FC7B4;--violet:#9A86F0;--coral:#F0796B;--pink:#E8729F;--sky:#56AEDE;--amber:#E8B24C;--sage:#4FCB93;
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:18px;line-height:1.82;font-weight:400;-webkit-font-smoothing:antialiased;
+  max-width:880px;width:100%;margin:0 auto;border-radius:22px;overflow:hidden;
+  text-align:left;letter-spacing:.002em;
+}
+.yle *,.yle *::before,.yle *::after{box-sizing:border-box;margin:0;padding:0}
+.yle button{font:inherit;background:none;border:none;color:inherit;cursor:pointer;letter-spacing:inherit}
+.yle a{color:inherit;text-decoration:none}
+.yle ::selection{background:rgba(200,161,80,.3);color:#fff}
+
+.yle-body{padding:6px 44px 76px}
+.yle-read{max-width:660px;margin:0 auto}
+
+.yle-anim .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.yle-anim .reveal.visible{opacity:1;transform:none}
+.yle-shown .reveal{opacity:1!important;transform:none!important;transition:none!important}
+.yle-shown .line-card,.yle-shown .rate-row,.yle-shown .need-card,.yle-shown .src-card,.yle-shown .price-row{opacity:1!important;transform:none!important;transition:none!important}
+
+/* HERO */
+.yle-hero{position:relative;overflow:hidden}
+.yle-hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#141419 0,#141419 13px,#191920 13px,#191920 26px)}
+.yle-hero-grad{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(200,161,80,.16),transparent 60%),linear-gradient(180deg,rgba(12,12,14,.55) 0%,rgba(12,12,14,.78) 55%,rgba(12,12,14,.97) 100%)}
+.yle-hero-inner{position:relative;z-index:2;padding:86px 40px 78px;text-align:center}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:42px}
+.cover-title-main{font-family:'Playfair Display',serif;font-size:54px;font-weight:900;color:#fff;line-height:1.02;display:block;letter-spacing:-.01em}
+.cover-title-gold{font-family:'Playfair Display',serif;font-size:54px;font-weight:600;font-style:italic;color:var(--gold-light);line-height:1.1;display:block}
+.cover-rule{width:54px;height:1px;background:var(--gold);margin:30px auto}
+.cover-chapter-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.cover-chapter-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:28px}
+.cover-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--gold-light);max-width:560px;margin:0 auto 34px;line-height:1.6;padding:20px 0;border-top:1px solid rgba(200,161,80,.28);border-bottom:1px solid rgba(200,161,80,.28)}
+.cover-byline{font-size:12px;color:var(--faint);letter-spacing:.08em}
+
+/* SECTION DIVIDER */
+.yle-sec{display:flex;align-items:baseline;gap:16px;margin:78px 0 26px}
+.yle-sec-idx{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--gold);flex-shrink:0}
+.yle-sec-label{font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.yle-sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent)}
+
+/* TYPE */
+.yle h2{font-family:'Playfair Display',serif;font-size:33px;font-weight:700;color:#fff;line-height:1.18;margin-bottom:22px;letter-spacing:-.01em;text-wrap:balance}
+.yle h3{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;margin:34px 0 12px}
+.yle p{margin-bottom:20px;color:var(--text);font-size:18px;line-height:1.82;text-wrap:pretty}
+.yle p strong{color:#fff;font-weight:600}
+.yle-lead{font-size:20px;color:#fff;line-height:1.7}
+
+.callout{border-left:2px solid var(--gold);padding:22px 26px;background:linear-gradient(135deg,rgba(200,161,80,.07),rgba(200,161,80,.02));border-radius:0 10px 10px 0;margin:34px 0;font-size:17px;color:var(--text);line-height:1.7}
+.callout strong{color:var(--gold);font-weight:600;display:block;margin-bottom:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.warning-box{border-left:2px solid var(--coral);padding:22px 26px;background:rgba(240,121,107,.06);border-radius:0 10px 10px 0;margin:34px 0;font-size:16.5px;color:var(--text);line-height:1.7}
+.warning-box strong{color:var(--coral);font-weight:600;display:block;margin-bottom:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.key-point{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:30px 34px;margin:42px 0}
+.key-point p{color:var(--text);font-size:19px;font-weight:400;line-height:1.65;margin:0}
+.key-point p em{color:var(--gold-light);font-style:italic}
+
+ul.clist{list-style:none;margin:18px 0 26px}
+ul.clist li{padding:14px 0 14px 30px;position:relative;font-size:17px;color:var(--text);border-bottom:1px solid var(--hair);line-height:1.6}
+ul.clist li:last-child{border-bottom:none}
+ul.clist li strong{color:#fff;font-weight:600}
+ul.clist li::before{content:'';position:absolute;left:2px;top:24px;width:8px;height:1px;background:var(--gold)}
+
+.fig-label{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.fig-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,161,80,.3),transparent)}
+.fig-note{font-size:12px;color:var(--faint);margin-top:14px;line-height:1.55;font-style:italic}
+
+/* SCENARIO */
+.scenario{background:rgba(232,114,159,.05);border:1px solid rgba(232,114,159,.2);border-radius:16px;padding:26px;margin:8px 0}
+.scenario-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.scenario-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#a8446b);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;flex-shrink:0}
+.scenario-who{font-size:11px;font-weight:600;color:var(--pink);letter-spacing:.1em;text-transform:uppercase}
+.scenario-what{font-size:12px;color:var(--muted);margin-top:2px}
+.scenario-text{font-size:16px;color:var(--text);line-height:1.8}
+.scenario-text strong{color:#fff;font-weight:600}
+
+/* SERVICE LINE CARDS */
+.line-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:8px 0}
+.line-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.yle-anim .line-card{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.yle-anim .line-card.vis{opacity:1;transform:none}
+.line-bar{height:3px}
+.lb1{background:var(--teal)}.lb2{background:var(--violet)}.lb3{background:var(--pink)}.lb4{background:var(--gold)}
+.line-body{padding:20px 20px}
+.line-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
+.line-rate{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:11px}
+.lr1{background:rgba(63,199,180,.14);color:var(--teal)}.lr2{background:rgba(154,134,240,.14);color:var(--violet)}
+.lr3{background:rgba(232,114,159,.14);color:var(--pink)}.lr4{background:rgba(200,161,80,.14);color:var(--gold-light)}
+.line-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+.line-tag{margin-top:10px;font-size:10.5px;color:var(--faint);line-height:1.4}
+.line-tag b{color:var(--coral);font-weight:600}
+
+/* RATE / PRICING BARS */
+.rate-vis{background:var(--panel);border-radius:18px;padding:34px 30px;margin:8px 0;border:1px solid var(--hair)}
+.rate-row{margin-bottom:20px}
+.yle-anim .rate-row{opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease}
+.yle-anim .rate-row.vis{opacity:1;transform:none}
+.rate-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;flex-wrap:wrap;align-items:baseline}
+.rate-label{font-size:14px;font-weight:600;color:var(--text)}
+.rate-label small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.rate-val{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;white-space:nowrap}
+.rate-track{height:12px;background:rgba(255,255,255,.05);border-radius:7px;overflow:hidden}
+.rate-fill{height:100%;border-radius:7px;width:0;transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.rate-foot{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--muted);line-height:1.6}
+.rate-foot b{color:var(--gold-light)}
+
+/* SCOPE TIER (full/reduced/restricted) */
+.scope-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:8px 0}
+.scope-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:20px 18px}
+.scope-dot{width:12px;height:12px;border-radius:50%;margin-bottom:12px}
+.sd1{background:var(--sage)}.sd2{background:var(--amber)}.sd3{background:var(--coral)}
+.scope-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:7px}
+.scope-desc{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* NEEDS CHECKLIST */
+.need-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:8px 0}
+.need-card{background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:16px 16px 16px 14px;display:flex;gap:13px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s}
+.need-card:hover{border-color:rgba(200,161,80,.3)}
+.need-card.checked{border-color:rgba(79,203,147,.35);background:rgba(79,203,147,.06)}
+.yle-anim .need-card{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease,border-color .2s,background .2s}
+.yle-anim .need-card.vis{opacity:1;transform:none}
+.need-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--gold);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sage)}
+.need-card.checked .need-box{border-color:var(--sage);background:rgba(79,203,147,.15)}
+.need-title{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.3}
+.need-detail{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* SOURCING CARDS */
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:8px 0}
+.src-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:20px}
+.yle-anim .src-card{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.yle-anim .src-card.vis{opacity:1;transform:none}
+.src-h{font-size:14px;font-weight:700;color:#fff;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.src-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.src-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+.src-desc b{color:var(--text);font-weight:600}
+
+/* PRICING STEPS */
+.price-wrap{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px 28px;margin:8px 0}
+.price-row{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--hair)}
+.price-row:last-child{border-bottom:none}
+.yle-anim .price-row{opacity:0;transform:translateX(-10px);transition:opacity .45s ease,transform .45s ease}
+.yle-anim .price-row.vis{opacity:1;transform:none}
+.price-n{width:30px;height:30px;border-radius:8px;background:rgba(200,161,80,.13);color:var(--gold-light);font-family:'Playfair Display',serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.price-h{font-size:14.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.price-d{font-size:13px;color:var(--muted);line-height:1.6}
+.price-d b{color:var(--text);font-weight:600}
+
+/* TOC / OBJECTIVE / DASHBOARD / WORKBOOK / SHIFT / QUIZ / SUMMARY / ACTION / RJ / CTA */
+.toc-panel{background:var(--panel);border-radius:18px;padding:30px;margin:0 0 12px;border:1px solid var(--hair)}
+.toc-panel-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:#fff;margin-bottom:6px}
+.toc-panel-sub{font-size:14.5px;color:var(--muted);margin-bottom:22px;line-height:1.55}
+.toc-items{display:flex;flex-direction:column;gap:9px}
+.toc-item{display:flex;align-items:center;gap:16px;padding:14px 16px;background:rgba(255,255,255,.025);border-radius:11px;border:1px solid var(--hair);transition:all .2s}
+.toc-item:hover{border-color:rgba(200,161,80,.32);background:rgba(200,161,80,.05)}
+.toc-idx{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--gold);min-width:26px}
+.toc-info{flex:1}
+.toc-t{font-size:14.5px;font-weight:600;color:var(--text);display:block}
+.toc-s{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.toc-arr{color:var(--gold);font-size:15px}
+
+.obj-panel{background:var(--panel);border-radius:18px;padding:34px 30px;margin:8px 0 14px;border:1px solid var(--hair)}
+.obj-kicker{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.obj-title{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.32}
+.obj-text{font-size:15.5px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.obj-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.obj-stat{text-align:center;padding:20px 8px;background:rgba(255,255,255,.025);border-radius:12px;border:1px solid var(--hair)}
+.obj-stat b{font-family:'Playfair Display',serif;font-size:23px;font-weight:900;display:block;margin-bottom:6px}
+.os1 b{color:var(--teal)}.os2 b{color:var(--gold-light)}.os3 b{color:var(--pink)}.os4 b{color:var(--violet)}
+.obj-stat small{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.obj-note{background:rgba(255,255,255,.025);border-radius:11px;padding:18px 20px;border:1px solid var(--hair)}
+.obj-note-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:600}
+.obj-note p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+
+.lesson-dash{background:var(--panel);border-radius:18px;padding:30px;margin:0 0 12px;border:1px solid var(--hair)}
+.ld-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.ld-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ld-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ld-chip{font-size:11px;font-weight:500;padding:6px 13px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--hair);color:var(--muted);display:flex;align-items:center;gap:7px}
+.ld-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.ld-sub{font-size:14.5px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.int-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.int-card{border-radius:14px;padding:20px 18px;border:1px solid var(--hair);background:rgba(255,255,255,.025);transition:all .25s;text-align:left}
+.int-card:hover{border-color:rgba(200,161,80,.32)}
+.int-card.selected{border-color:var(--gold);background:rgba(200,161,80,.07)}
+.int-idx{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--gold);display:block;margin-bottom:10px}
+.int-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:7px;line-height:1.3}
+.int-text{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.wb-section{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px;margin:0 0 12px}
+.wb-hdr{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.wb-title{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#fff;margin-bottom:14px}
+.wb-intro{font-size:14.5px;color:var(--muted);margin-bottom:22px;line-height:1.62}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wb-field{display:flex;flex-direction:column;gap:8px}
+.wb-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wb-area{min-height:88px;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:13px 15px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--text);line-height:1.6;resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s}
+.wb-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.wb-area::placeholder{color:var(--faint);font-size:13px}
+.wb-saved{font-size:10.5px;color:var(--muted);margin-top:12px;text-align:right;opacity:0;transition:opacity .3s;letter-spacing:.04em}
+.wb-saved.show{opacity:1}
+
+.shift-section{margin:0 0 12px}
+.shift-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:600}
+.shift-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.shift-cards-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.shift-c{border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:var(--panel);transition:all .3s;display:flex;flex-direction:column}
+.shift-c:hover{border-color:rgba(200,161,80,.32)}
+.shift-c.flipped{border-color:var(--gold);background:linear-gradient(135deg,rgba(200,161,80,.1),var(--panel))}
+.shift-face{padding:18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.st-old{background:rgba(240,121,107,.13);color:var(--coral);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;width:fit-content}
+.st-new{background:rgba(79,203,147,.14);color:var(--sage);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;display:none;width:fit-content}
+.shift-c.flipped .st-old{display:none}
+.shift-c.flipped .st-new{display:inline-block}
+.shift-thinking{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#fff;line-height:1.35;flex:1}
+.shift-hint{font-size:10px;color:var(--faint);letter-spacing:.04em}
+.shift-c.flipped .shift-hint{display:none}
+.shift-check{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:12px;color:#1a1407;opacity:0;transform:scale(.6);transition:all .3s;align-self:flex-end;margin-top:auto}
+.shift-c.flipped .shift-check{opacity:1;transform:scale(1)}
+
+.quiz-block{background:var(--panel);border-radius:16px;padding:30px;margin:18px 0;border:1px solid var(--hair)}
+.quiz-num{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.quiz-q{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#fff;margin-bottom:20px;line-height:1.4}
+.quiz-opt{display:block;width:100%;text-align:left;padding:14px 18px;border-radius:11px;border:1px solid var(--hair);background:rgba(255,255,255,.03);color:var(--text);font-size:14.5px;margin-bottom:11px;transition:all .2s;line-height:1.5}
+.quiz-opt:hover:not(:disabled){border-color:rgba(200,161,80,.4);background:rgba(200,161,80,.05)}
+.quiz-opt.correct{border-color:var(--sage)!important;background:rgba(79,203,147,.12)!important;color:var(--sage)!important}
+.quiz-opt.wrong{border-color:var(--coral)!important;background:rgba(240,121,107,.1)!important;color:var(--coral)!important}
+.quiz-fb{display:none;margin-top:12px;padding:12px 16px;border-radius:9px;font-size:13px;line-height:1.55}
+.quiz-fb.show{display:block}
+.quiz-fb.ok{background:rgba(79,203,147,.12);color:var(--sage);border:1px solid rgba(79,203,147,.25)}
+.quiz-fb.no{background:rgba(240,121,107,.08);color:var(--coral);border:1px solid rgba(240,121,107,.2)}
+
+.summary-box{background:var(--panel);border-radius:18px;padding:38px 34px;margin:8px 0 12px;border:1px solid var(--hair)}
+.summary-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;font-weight:600}
+.summary-item{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.summary-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.sum-bullet{width:28px;height:28px;border-radius:50%;background:var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1407;margin-top:2px}
+.sum-text{font-size:16px;color:var(--text);line-height:1.6}
+.sum-text strong{color:var(--gold-light);font-weight:600}
+
+.action-mission{background:linear-gradient(135deg,var(--panel),#1a140a);border:1px solid rgba(200,161,80,.25);border-radius:18px;padding:30px;margin:8px 0 12px}
+.am-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.am-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#fff;margin-bottom:5px}
+.am-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.am-area{width:100%;min-height:72px;background:rgba(255,255,255,.05);border:1px solid rgba(200,161,80,.28);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);line-height:1.6;resize:vertical;outline:none}
+.am-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.am-area::placeholder{color:var(--faint);font-size:14px}
+
+.rj{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px;margin:24px 0 0}
+.rj-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.rj-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.32}
+.rj-area{width:100%;min-height:100px;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);line-height:1.7;resize:vertical;outline:none}
+.rj-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.rj-area::placeholder{color:var(--faint);font-size:14px}
+.rj-note{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+.chapter-cta{background:linear-gradient(135deg,var(--panel),#1a140a);border:1px solid rgba(200,161,80,.3);border-radius:18px;padding:42px 34px;text-align:center;margin:46px 0 0}
+.cta-pre{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;font-weight:600}
+.cta-title{font-family:'Playfair Display',serif;font-size:29px;font-weight:600;color:var(--gold-light);margin-bottom:10px;line-height:1.22}
+.cta-sub{font-size:14.5px;color:var(--muted);margin:0}
+.footer-credit{text-align:center;font-size:12px;color:var(--faint);padding:46px 0 8px;line-height:1.75;border-top:1px solid var(--hair);margin-top:52px}
+
+/* RESPONSIVE */
+@media (max-width:680px){
+  .yle{font-size:17px;border-radius:0}
+  .yle-body{padding:6px 20px 56px}
+  .yle-hero-inner{padding:64px 22px 56px}
+  .cover-title-main,.cover-title-gold{font-size:38px}
+  .cover-chapter-title{font-size:24px}
+  .cover-quote{font-size:16px}
+  .yle h2{font-size:26px}
+  .line-grid,.need-grid,.src-grid,.int-cards,.shift-cards-row{grid-template-columns:1fr}
+  .scope-grid{grid-template-columns:1fr}
+  .obj-stats,.wb-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:440px){
+  .obj-stats,.wb-grid{grid-template-columns:1fr}
+}
+</style>
+
+<div class="yle" id="yleRoot">
+
+  <!-- HERO -->
+  <div class="yle-hero">
+    <div class="yle-hero-bg"></div>
+    <div class="yle-hero-grad"></div>
+    <div class="yle-hero-inner">
+      <div class="cover-eyebrow">Nurse Empire Academy · nurseempire.health</div>
+      <span class="cover-title-main">YOUR LICENSE,</span>
+      <span class="cover-title-gold">Your Empire</span>
+      <div class="cover-rule"></div>
+      <div class="cover-chapter-label">Chapter 11</div>
+      <div class="cover-chapter-title">Concierge &amp; Direct Care</div>
+      <div class="cover-quote">"Set the price. Own the relationship. Stop waiting on an insurance reimbursement."</div>
+      <div class="cover-byline">Alexandra Desbas, MSN, RN · Nurse Empire Academy</div>
+    </div>
+  </div>
+
+  <div class="yle-body">
+
+    <!-- DASHBOARD -->
+    <div class="lesson-dash reveal">
+      <div class="ld-header">
+        <div class="ld-label">Chapter 11 Dashboard</div>
+        <div class="ld-chips">
+          <div class="ld-chip"><div class="ld-dot"></div>The Model</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Scope</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Pricing</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Clients</div>
+        </div>
+      </div>
+      <div class="ld-sub">Before you begin — name what you came here for. This chapter turns direct patient care into a business you own outright.</div>
+      <div class="int-cards">
+        <button class="int-card" id="int-model" onclick="yleInt(this,'model')">
+          <span class="int-idx">01</span>
+          <div class="int-title">I want to understand the model</div>
+          <div class="int-text">I want to see how direct, fee-for-service care works — and which service line fits my clinical background.</div>
+        </button>
+        <button class="int-card" id="int-legal" onclick="yleInt(this,'legal')">
+          <span class="int-idx">02</span>
+          <div class="int-title">I want to do it legally &amp; safely</div>
+          <div class="int-text">I want to know the scope-of-practice rules, supervision requirements, and paperwork before I touch a client.</div>
+        </button>
+        <button class="int-card" id="int-clients" onclick="yleInt(this,'clients')">
+          <span class="int-idx">03</span>
+          <div class="int-title">I'm ready to find clients</div>
+          <div class="int-text">I want to price my first service line and land my first five clients — the ones that matter most.</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- WORKBOOK -->
+    <div class="wb-section reveal">
+      <div class="wb-hdr">Chapter 11 Workbook</div>
+      <div class="wb-title">Your Direct-Care Launch Plan</div>
+      <div class="wb-intro">Use these fields to turn direct patient care into a real practice. Your answers feed your pricing and your first outreach. Notes save automatically to your browser.</div>
+      <div class="wb-grid">
+        <div class="wb-field">
+          <label class="wb-lbl">My First Service Line</label>
+          <textarea class="wb-area" data-key="line" placeholder="Mobile IV, concierge private duty, aesthetics, or postpartum/newborn — which fits your skills and your market?" oninput="yleSave('line',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">My State's Scope Requirement for It</label>
+          <textarea class="wb-area" data-key="scope" placeholder="What does your state board require? (e.g. RN IV is in scope; injectables need physician delegation/standing orders.) Verify and note it." oninput="yleSave('scope',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">My Competitor Price Research (3–5)</label>
+          <textarea class="wb-area" data-key="comps" placeholder="List 3–5 local providers of your service line and their prices. Your rate sits within their range." oninput="yleSave('comps',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">My Package Offer</label>
+          <textarea class="wb-area" data-key="package" placeholder="How you'll bundle to raise average client value (e.g. a 3-visit postpartum package vs. single visits)." oninput="yleSave('package',this.value)"></textarea>
+        </div>
+        <div class="wb-field" style="grid-column:1/-1">
+          <label class="wb-lbl">Where My First 5 Clients Will Come From</label>
+          <textarea class="wb-area" data-key="clients" placeholder="Name the specific groups, apps, or referral partners (OB practices, doulas, med spas, Nextdoor) you'll approach this month." oninput="yleSave('clients',this.value)" style="min-height:64px"></textarea>
+        </div>
+      </div>
+      <div class="wb-saved" id="wbSaved">&#x2713; Notes saved to your browser</div>
+    </div>
+
+    <!-- EMPIRE SHIFT -->
+    <div class="shift-section reveal">
+      <div class="shift-lbl">Empire Shift</div>
+      <div class="shift-sub">Click each card to replace the old assumption with the owner's view. Cards stay flipped when you return.</div>
+      <div class="shift-cards-row">
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Old Thinking</span><span class="st-new">New Thinking &#x2713;</span>
+            <div class="shift-thinking" data-old="I can only get paid what insurance reimburses for my care" data-new="Direct fee-for-service means the client pays me directly — I set the price and never wait on a reimbursement">I can only get paid what insurance reimburses for my care</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Old Thinking</span><span class="st-new">New Thinking &#x2713;</span>
+            <div class="shift-thinking" data-old="I should charge less than everyone to win my first clients" data-new="Underpricing as a new entrant signals lower quality — I price within the local range and compete on trust and experience">I should charge less than everyone to win my first clients</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Old Thinking</span><span class="st-new">New Thinking &#x2713;</span>
+            <div class="shift-thinking" data-old="A solo practice is as big as this can ever get" data-new="A solo practice is the start — the leverage point is contracting other nurses under my brand and turning it into a care business">A solo practice is as big as this can ever get</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc-panel reveal">
+      <div class="toc-panel-title">Table of Contents</div>
+      <div class="toc-panel-sub">Move through once as a class, then return to any section when you are ready to act.</div>
+      <div class="toc-items">
+        <a class="toc-item" data-target="objective"><span class="toc-idx">00</span><div class="toc-info"><span class="toc-t">Chapter Objective</span><span class="toc-s">What you will be able to do by the end</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s01"><span class="toc-idx">01</span><div class="toc-info"><span class="toc-t">The Model</span><span class="toc-s">Care outside the insurance system</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s02"><span class="toc-idx">02</span><div class="toc-info"><span class="toc-t">The Four Service Lines</span><span class="toc-s">Where your skills fit — and what they pay</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s03"><span class="toc-idx">03</span><div class="toc-info"><span class="toc-t">Scope of Practice First</span><span class="toc-s">The rules that protect your license</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s04"><span class="toc-idx">04</span><div class="toc-info"><span class="toc-t">Setting Up to See Clients</span><span class="toc-s">Beyond the LLC — what direct care adds</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s05"><span class="toc-idx">05</span><div class="toc-info"><span class="toc-t">Pricing Your First Line</span><span class="toc-s">Research, package, don't underprice</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s06"><span class="toc-idx">06</span><div class="toc-info"><span class="toc-t">Finding Your First Clients</span><span class="toc-s">The first five matter most</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s07"><span class="toc-idx">07</span><div class="toc-info"><span class="toc-t">The Ceiling &amp; the Leverage Point</span><span class="toc-s">From solo to a care business</span></div><span class="toc-arr">&rarr;</span></a>
+      </div>
+    </div>
+
+    <!-- OBJECTIVE -->
+    <div class="obj-panel reveal" id="objective">
+      <div class="obj-kicker">Chapter 11 Objective</div>
+      <div class="obj-title">By the end of this chapter, you will know how to launch a direct-care practice legally, price it, and land your first clients.</div>
+      <div class="obj-text">We cover the direct fee-for-service model and why it frees you from insurance reimbursement, the four service lines and what each pays, the scope-of-practice and supervision rules that keep your license safe, the setup direct patient care requires beyond your LLC, how to price your first service line without underpricing, how to find your first five clients, and the single leverage point that turns a solo practice into a care-delivery business.</div>
+      <div class="obj-stats">
+        <div class="obj-stat os1"><b>$100–300</b><small>Per Hour / Visit</small></div>
+        <div class="obj-stat os2"><b>4</b><small>Service Lines</small></div>
+        <div class="obj-stat os3"><b>5</b><small>Clients That Matter Most</small></div>
+        <div class="obj-stat os4"><b>1</b><small>Leverage Point</small></div>
+      </div>
+      <div class="obj-note">
+        <div class="obj-note-label">How to use this chapter</div>
+        <p>This is the most legally sensitive path in the course — direct patient care under your own name. Do the scope-of-practice section first and verify everything with your own state board of nursing before you see a single client. Get that right, and the rest is a straightforward small business.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 01 -->
+    <div id="s01"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">01</span><span class="yle-sec-label">The Model</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Model — Care Outside the Insurance System</h2>
+      <p class="yle-lead">Direct, fee-for-service patient care outside the insurance-billing hospital system: concierge nursing, mobile IV therapy, aesthetic and med spa clinical work, private duty nursing.</p>
+      <p>The mechanics are simple and freeing. <strong>You set the price. You own the client relationship. And you are not waiting on an insurance reimbursement</strong> that arrives months late, if at all. The client pays you directly for the service, the way they'd pay any other professional. That single change — cash-pay instead of insurance-billed — is what makes this model both profitable and yours.</p>
+    </div>
+
+    <div class="scenario reveal">
+      <div class="scenario-header">
+        <div class="scenario-avatar">P</div>
+        <div>
+          <div class="scenario-who">The Postpartum Practice</div>
+          <div class="scenario-what">A postpartum nurse · a 3-visit newborn-care package · booked out 6 weeks</div>
+        </div>
+      </div>
+      <div class="scenario-text">
+        A postpartum nurse starts offering in-home newborn-care and lactation support visits on weekends. She doesn't bill insurance — families pay her directly. She packages three visits into a bundle instead of selling them one at a time.<br><br>
+        Her first five clients came from one local parents' Facebook group and a referral from a birth doula. <strong>Word of mouth did the rest</strong> — new parents talk to other new parents. Within two months she was booked out six weeks.<br><br>
+        Same clinical skills she used on the unit. No insurance company in the middle. <strong>Her price, her schedule, her practice.</strong>
+      </div>
+    </div>
+
+    <!-- SECTION 02 -->
+    <div id="s02"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">02</span><span class="yle-sec-label">The Four Service Lines</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Four Service Lines</h2>
+      <p>Direct-care work clusters into four service lines, each with a different balance of clinical complexity, client volume, and regulatory oversight. Choose the one that matches your clinical background and your local demand.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 1 — Service Lines Within Direct Care</div>
+    <div class="line-grid reveal">
+      <div class="line-card"><div class="line-bar lb1"></div><div class="line-body"><div class="line-name">Mobile IV Therapy / Hydration</div><span class="line-rate lr1">$100–$200 per visit</span><div class="line-desc">High client volume, lower clinical complexity. IV cannulation is within RN scope in every U.S. state. Requires a physician standing order/medical director for the therapies administered.</div><div class="line-tag"><b>Watch:</b> the solutions and any medications need a valid order</div></div></div>
+      <div class="line-card"><div class="line-bar lb2"></div><div class="line-body"><div class="line-name">Concierge Private Duty Nursing</div><span class="line-rate lr2">$75–$150/hr</span><div class="line-desc">Higher clinical complexity, often billed hourly or as a per-visit retainer. In-home skilled nursing, care coordination, and family support for medically complex clients.</div><div class="line-tag"><b>Watch:</b> know where skilled nursing ends and delegated medical acts begin</div></div></div>
+      <div class="line-card"><div class="line-bar lb3"></div><div class="line-body"><div class="line-name">Med Spa / Aesthetic Nursing</div><span class="line-rate lr3">Commission / per-procedure</span><div class="line-desc">Injectables (neuromodulators, dermal fillers), skin treatments — under physician supervision. Frequently commission- or per-procedure-based. The highest regulatory bar of the four.</div><div class="line-tag"><b>Watch:</b> injectables are medical acts — physician delegation required</div></div></div>
+      <div class="line-card"><div class="line-bar lb4"></div><div class="line-body"><div class="line-name">Postpartum / Newborn Care</div><span class="line-rate lr4">Multi-visit retainers</span><div class="line-desc">High demand, often packaged as multi-visit retainers. In-home newborn care, feeding and lactation support, parent education — a referral-rich, relationship-driven niche.</div><div class="line-tag"><b>Watch:</b> stay within RN scope; refer clinical lactation issues appropriately</div></div></div>
+    </div>
+
+    <div class="fig-label reveal">Figure 2 — Direct-Care Rate Ranges (2026)</div>
+    <div class="rate-vis reveal">
+      <div class="rate-row"><div class="rate-meta"><div class="rate-label">Mobile IV / hydration<small>Per visit · high volume</small></div><div class="rate-val" style="color:var(--teal)">$100–$200</div></div><div class="rate-track"><div class="rate-fill" data-w="52" style="background:var(--teal)"></div></div></div>
+      <div class="rate-row"><div class="rate-meta"><div class="rate-label">Concierge private duty<small>Per hour</small></div><div class="rate-val" style="color:var(--violet)">$75–$150/hr</div></div><div class="rate-track"><div class="rate-fill" data-w="60" style="background:var(--violet)"></div></div></div>
+      <div class="rate-row"><div class="rate-meta"><div class="rate-label">Postpartum / newborn (packaged)<small>Effective per-hour in a bundle</small></div><div class="rate-val" style="color:var(--gold-light)">$100–$200/hr</div></div><div class="rate-track"><div class="rate-fill" data-w="72" style="background:var(--gold)"></div></div></div>
+      <div class="rate-row"><div class="rate-meta"><div class="rate-label">Aesthetic / injectables<small>Commission or per-procedure</small></div><div class="rate-val" style="color:var(--pink)">$150–$300+</div></div><div class="rate-track"><div class="rate-fill" data-w="100" style="background:linear-gradient(90deg,#a8446b,var(--pink))"></div></div></div>
+      <div class="rate-foot"><strong style="color:var(--text)">Cash-pay, no reimbursement lag.</strong> Because clients pay at the point of service, your <b>cash flow is immediate</b> — a real advantage over insurance-billed care. Rates vary widely by metro and service.</div>
+    </div>
+    <div class="fig-note reveal">Rate ranges reflect 2026 market norms and vary by region, service complexity, and packaging. Aesthetic compensation is often structured as commission or per-procedure under a med spa's supervising physician rather than an independent hourly rate.</div>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 1</div>
+      <div class="quiz-q">What is the defining financial advantage of the direct-care model?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Insurance reimburses these services at a higher rate than hospitals pay.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Clients pay you directly at the point of service — you set the price and never wait on an insurance reimbursement.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">It requires no business setup because you're paid in cash.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <!-- SECTION 03 — SCOPE -->
+    <div id="s03"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">03</span><span class="yle-sec-label">Scope of Practice First</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Scope of Practice First — This Protects Your License</h2>
+      <p>This is the section to read twice. Direct patient care puts your license on the line in a way that record review or consulting does not. The rules vary by state, so <strong>the golden rule is: verify everything with your own state board of nursing before you deliver a single service.</strong> Here is the framework you're verifying against.</p>
+    </div>
+
+    <div class="yle-read">
+      <h3>What's clearly in RN scope</h3>
+      <p><strong>Starting a peripheral IV is within the RN scope of practice in every U.S. state</strong> — there is no separate state IV-therapy certification required for RNs (that requirement applies to LPNs/LVNs in many states, not RNs). Skilled nursing assessment, care coordination, patient education, and newborn/postpartum support are core nursing practice. Voluntary specialty credentials like CRNI (infusion) or VA-BC (vascular access) signal expertise but are awarded by professional organizations, not state boards.</p>
+      <h3>What requires a physician's order or delegation</h3>
+      <p><strong>Injectables — neuromodulators like Botox and dermal fillers — are considered medical acts in essentially every state.</strong> A physician (or, where permitted, an advanced practice provider) must evaluate the patient, prescribe the treatment, and provide supervision under written, physician-signed protocols and standing orders. An RN administers under that delegation; an RN does not independently decide to inject. The medications and solutions for IV therapy likewise require a valid order from a supervising physician or medical director.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 3 — NP Practice Authority Shapes What You Can Do Independently</div>
+    <div class="scope-grid reveal">
+      <div class="scope-card"><div class="scope-dot sd1"></div><div class="scope-name">Full Practice</div><div class="scope-desc">NPs may evaluate, diagnose, prescribe, and manage care independently under the board of nursing. The widest latitude to own an aesthetic or direct-care practice outright.</div></div>
+      <div class="scope-card"><div class="scope-dot sd2"></div><div class="scope-name">Reduced Practice</div><div class="scope-desc">NPs need a career-long collaborative agreement with a physician for at least one element (often prescribing). RNs always work under delegation here.</div></div>
+      <div class="scope-card"><div class="scope-dot sd3"></div><div class="scope-name">Restricted Practice</div><div class="scope-desc">State law requires physician supervision, delegation, or team management for many functions. The tightest oversight — plan your supervising-physician relationship early.</div></div>
+    </div>
+    <div class="fig-note reveal">As of 2026, states are classified by the AANP/NCSBN framework as full, reduced, or restricted practice for nurse practitioners. RNs (non-APRN) administer medical acts like injectables only under physician delegation regardless of state. Some states also apply a "Corporate Practice of Medicine" doctrine that limits who may own a medical practice. Always verify with your state board of nursing and, for medical acts, your state medical board.</div>
+
+    <div class="warning-box reveal">
+      <strong>The License-Protecting Rule</strong>
+      Never perform a medical act — an injectable, an infusion medication, anything requiring a prescription — without a valid physician order, written standing protocols, and appropriate supervision as your state defines it. Performing delegated medical acts without proper delegation is unlicensed practice and can cost you your license. When in doubt, call your state board of nursing and request their written guidance before you begin.
+    </div>
+
+    <!-- SECTION 04 — SETUP -->
+    <div id="s04"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">04</span><span class="yle-sec-label">Setting Up to See Clients</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Setting Up to See Clients Directly</h2>
+      <p>You already built the foundation in Chapters 3–5: LLC, EIN, business banking, and professional liability insurance. Direct, patient-facing work adds a few requirements on top. Tap each item to check it off — your progress saves automatically.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 4 — What Direct Care Adds to Your Setup</div>
+    <div class="need-grid reveal">
+      <div class="need-card" onclick="yleCheck(this)" data-nd="1"><div class="need-box">&#10003;</div><div><div class="need-title">State scope-of-practice review</div><div class="need-detail">For any service involving delegated medical acts (injectables, IV therapy meds), confirm your state's rules in writing before you start.</div></div></div>
+      <div class="need-card" onclick="yleCheck(this)" data-nd="2"><div class="need-box">&#10003;</div><div><div class="need-title">Supervising physician / medical director</div><div class="need-detail">Required for medical acts — a signed agreement, standing orders, and protocols for each modality you offer.</div></div></div>
+      <div class="need-card" onclick="yleCheck(this)" data-nd="3"><div class="need-box">&#10003;</div><div><div class="need-title">Signed consent &amp; intake form — every client</div><div class="need-detail">Informed consent and a clinical intake for every single client, every visit. No exceptions.</div></div></div>
+      <div class="need-card" onclick="yleCheck(this)" data-nd="4"><div class="need-box">&#10003;</div><div><div class="need-title">General liability + professional liability</div><div class="need-detail">Add general liability (bodily injury/property) to your malpractice coverage when meeting clients in person (Chapter 5).</div></div></div>
+      <div class="need-card" onclick="yleCheck(this)" data-nd="5"><div class="need-box">&#10003;</div><div><div class="need-title">HIPAA-compliant records &amp; storage</div><div class="need-detail">Client health information is PHI — store intake, consent, and notes in HIPAA-compliant systems, never a personal drive.</div></div></div>
+      <div class="need-card" onclick="yleCheck(this)" data-nd="6"><div class="need-box">&#10003;</div><div><div class="need-title">Infection control &amp; sharps handling</div><div class="need-detail">Follow OSHA's Bloodborne Pathogens Standard — safe sharps disposal, PPE, and a clean technique protocol for mobile work.</div></div></div>
+    </div>
+
+    <!-- SECTION 05 — PRICING -->
+    <div id="s05"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">05</span><span class="yle-sec-label">Pricing Your First Line</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Pricing Your First Service Line</h2>
+      <p>Two rules do most of the work here: research the local market, and resist the urge to be the cheapest.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 5 — How to Price (and Package) Your First Line</div>
+    <div class="price-wrap reveal">
+      <div class="price-row"><div class="price-n">1</div><div><div class="price-h">Research 3–5 local competitors</div><div class="price-d">Find 3–5 providers in your metro area offering the same service line. Note their exact prices, packages, and what's included. This is your pricing map.</div></div></div>
+      <div class="price-row"><div class="price-n">2</div><div><div class="price-h">Price within their range — not below it</div><div class="price-d"><b>Underpricing as a new entrant signals lower quality rather than building trust.</b> Clients paying cash for concierge care read a low price as a warning, not a bargain. Sit comfortably inside the local range.</div></div></div>
+      <div class="price-row"><div class="price-n">3</div><div><div class="price-h">Package to raise average client value</div><div class="price-d">Bundle services — a <b>3-visit postpartum package</b> instead of single visits, or an IV membership instead of one-off drips. Packages increase what each client is worth and build repeat relationships.</div></div></div>
+      <div class="price-row"><div class="price-n">4</div><div><div class="price-h">Charge deposits and require intake up front</div><div class="price-d">Take a deposit at booking and complete consent/intake before the visit. This filters serious clients and protects your time — the same retainer discipline used across every path in this course.</div></div></div>
+    </div>
+
+    <div class="callout">
+      <strong>Why Cheapest Loses in Concierge Care</strong>
+      In cash-pay, relationship-driven care, price is a quality signal. A postpartum family or a concierge client is buying trust, discretion, and expertise — the lowest price on the block reads as "least experienced," not "best deal." Price like the professional you are, and let your first clients' word of mouth justify it.
+    </div>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 2</div>
+      <div class="quiz-q">You're setting your rate as a brand-new mobile IV provider. What does the chapter advise?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Price well below every local competitor to win clients fast.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Research 3–5 local competitors and price within their range — underpricing signals lower quality, not better value.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Charge the highest price in the market immediately to seem premium.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <!-- SECTION 06 — CLIENTS -->
+    <div id="s06"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">06</span><span class="yle-sec-label">Finding Your First Clients</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Finding Your First Clients — The First Five Matter Most</h2>
+      <p>This model runs on word of mouth, and word of mouth compounds fast. <strong>Your first five clients matter disproportionately</strong> — each one is a potential source of referrals, reviews, and repeat bookings. Get those five right and the practice starts feeding itself.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 6 — Where Your First Clients Come From</div>
+    <div class="src-grid reveal">
+      <div class="src-card"><div class="src-h"><span class="src-dot" style="background:var(--sky)"></span>Local community groups</div><div class="src-desc">Local <b>Facebook parent groups</b> and neighborhood apps like <b>Nextdoor</b> are where cash-pay clients already ask for recommendations. Be helpful and visible, not spammy.</div></div>
+      <div class="src-card"><div class="src-h"><span class="src-dot" style="background:var(--pink)"></span>Referral partnerships — postpartum</div><div class="src-desc">Partner with <b>OB practices and birth doulas</b> for postpartum and newborn work. They meet your ideal client before you do and refer constantly.</div></div>
+      <div class="src-card"><div class="src-h"><span class="src-dot" style="background:var(--violet)"></span>Clinic partnerships — aesthetic</div><div class="src-desc">Partner with <b>med spas and wellness clinics</b> for aesthetic work — they already have the supervising physician and the client flow you need under delegation.</div></div>
+      <div class="src-card"><div class="src-h"><span class="src-dot" style="background:var(--sage)"></span>Word of mouth — the compounding engine</div><div class="src-desc">Every happy client is your next three. Ask for the referral and the review directly. In this model, <b>reputation compounds faster than advertising.</b></div></div>
+    </div>
+
+    <div class="callout">
+      <strong>Treat Your First Five Like Founding Clients</strong>
+      Over-deliver for the first five. Follow up personally, ask what would make the service better, and request a testimonial and a referral while the experience is fresh. Those five relationships — not a marketing budget — are what build a full calendar in this model.
+    </div>
+
+    <!-- SECTION 07 — CEILING & LEVERAGE -->
+    <div id="s07"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">07</span><span class="yle-sec-label">The Ceiling &amp; the Leverage Point</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Ceiling — and the Leverage Point</h2>
+      <p>Be honest about the constraint: <strong>a single practitioner has a real time ceiling in this model.</strong> You can only be in one home, doing one visit, at one time. Your income is capped by your own available hours — the same trap the bedside had, just at a higher rate and on your own terms.</p>
+      <p>The leverage point — covered fully in Chapter 12 — is to stop being the only nurse. <strong>Eventually you hire or contract additional nurses under your LLC's brand and booking system</strong>, turning your concierge practice into a small care-delivery business rather than a one-person service. You move from doing every visit to owning the system that books, staffs, and delivers them.</p>
+    </div>
+
+    <div class="key-point">
+      <p>The solo practice is not the destination — it's the proof of concept. <em>Once the model works with you delivering it, the real business is delivering it through others.</em> That is the difference between a high-paid job you own and a business that grows beyond your own two hands.</p>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 3</div>
+      <div class="quiz-q">What is the leverage point that moves a direct-care practice past the single-practitioner time ceiling?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Working more hours and dropping sleep to see more clients.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Raising prices until demand disappears.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Hiring or contracting additional nurses under your LLC's brand and booking system — turning a solo service into a care-delivery business.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box reveal">
+      <div class="summary-title">Chapter 11 — The Key Points</div>
+      <div class="summary-item"><div class="sum-bullet">1</div><div class="sum-text"><strong>Direct care is cash-pay, not insurance-billed.</strong> You set the price, own the client relationship, and get paid at the point of service — no reimbursement lag.</div></div>
+      <div class="summary-item"><div class="sum-bullet">2</div><div class="sum-text"><strong>Four service lines:</strong> mobile IV ($100–$200/visit), concierge private duty ($75–$150/hr), aesthetics (commission/per-procedure), and postpartum/newborn (multi-visit retainers).</div></div>
+      <div class="summary-item"><div class="sum-bullet">3</div><div class="sum-text"><strong>Scope of practice comes first.</strong> RN IV cannulation is in scope nationwide; injectables and IV medications are medical acts requiring physician delegation, standing orders, and supervision. Verify with your state board.</div></div>
+      <div class="summary-item"><div class="sum-bullet">4</div><div class="sum-text"><strong>Direct care adds to your setup:</strong> a supervising physician for medical acts, signed consent/intake every client, general + professional liability, HIPAA storage, and OSHA-compliant sharps handling.</div></div>
+      <div class="summary-item"><div class="sum-bullet">5</div><div class="sum-text"><strong>Price within the local range and package.</strong> Research 3–5 competitors; underpricing signals low quality. Bundle visits to raise average client value.</div></div>
+      <div class="summary-item"><div class="sum-bullet">6</div><div class="sum-text"><strong>Your first five clients matter most</strong> — they drive the word of mouth that fills your calendar. The leverage point is contracting other nurses under your brand (Chapter 12).</div></div>
+    </div>
+
+    <!-- ACTION MISSION -->
+    <div class="action-mission">
+      <div class="am-lbl">Action Mission · Chapter 11</div>
+      <div class="am-title">Verify your scope, then price one line</div>
+      <div class="am-sub">Pick one service line. Look up your state board of nursing's rule for it (and note whether it needs physician delegation), then research 3 local competitors' prices. Write what you find.</div>
+      <textarea class="am-area" data-key="action" placeholder="My service line: ___. My state's scope rule: ___. Three local prices: ___." oninput="yleSave('action',this.value)"></textarea>
+    </div>
+
+    <!-- CTA -->
+    <div class="chapter-cta">
+      <div class="cta-pre">Chapter 11 complete — you own the practice and the relationship</div>
+      <div class="cta-title">Continue to Chapter 12 — Scaling &amp; The Care Business</div>
+      <p class="cta-sub">Hiring under your brand, building the booking system, and turning a solo practice into a business that runs without you in every room.</p>
+    </div>
+
+    <!-- REFLECTION JOURNAL -->
+    <div class="rj">
+      <div class="rj-lbl">Reflection Journal · Chapter 11</div>
+      <div class="rj-title">If you never had to ask an insurance company what your care is worth again — what would you charge, and how would that change how you practice?</div>
+      <textarea class="rj-area" data-key="reflection" placeholder="Write honestly. Which service line excites you? What's the real barrier — the scope research, the first client, or believing you can charge your worth? Name it." oninput="yleSave('reflection',this.value)"></textarea>
+      <div class="rj-note">Your reflection saves automatically. Return to it once you've verified your scope and priced your first line.</div>
+    </div>
+
+    <div class="footer-credit">
+      Your License, Your Empire · Chapter 11 · Alexandra Desbas, MSN, RN · Nurse Empire Academy<br>
+      &copy; 2026 Nurse Empire Academy. All rights reserved. For enrolled students only.<br>
+      Scope-of-practice guidance is general and educational — nursing scope and delegation rules are set by each state and change frequently. Verify with your own state board of nursing (directory at ncsbn.org) and, for delegated medical acts, your state medical board before delivering any service. Infection-control standards: OSHA Bloodborne Pathogens Standard (osha.gov). NP practice-authority framework: AANP / NCSBN (2026). Rates reflect 2026 market estimates and vary by region and service. This chapter is not legal, medical, or financial advice.
+    </div>
+
+  </div><!-- /yle-body -->
+</div><!-- /yle -->
+
+<script>
+(function(){
+  var root = document.getElementById('yleRoot');
+  if(!root) return;
+  root.classList.add('yle-anim');
+
+  function fillBars(){
+    root.querySelectorAll('.rate-fill[data-w]').forEach(function(b,i){ setTimeout(function(){ b.style.width = b.getAttribute('data-w')+'%'; }, 120 + i*100); });
+  }
+  function revealAll(){
+    root.classList.add('yle-shown');
+    root.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+    root.querySelectorAll('.line-card,.rate-row,.need-card,.src-card,.price-row').forEach(function(c){ c.classList.add('vis'); });
+    fillBars();
+  }
+  if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    },{threshold:0.12});
+    root.querySelectorAll('.reveal').forEach(function(el){ ro.observe(el); });
+    setTimeout(revealAll, 1100);
+    window.addEventListener('scroll', revealAll, { once:true, passive:true });
+  } else { revealAll(); }
+
+  function stagger(sel,childSel,step){
+    var sec = root.querySelector(sel);
+    if(!sec) return;
+    if('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){
+          root.querySelectorAll(childSel).forEach(function(c,i){ setTimeout(function(){ c.classList.add('vis'); }, i*step); });
+          obs.disconnect();
+        }});
+      },{threshold:0.12});
+      obs.observe(sec);
+    } else { root.querySelectorAll(childSel).forEach(function(c){ c.classList.add('vis'); }); }
+  }
+  stagger('.line-grid','.line-card',110);
+  stagger('.need-grid','.need-card',80);
+  stagger('.src-grid','.src-card',100);
+  var rv = root.querySelector('.rate-vis');
+  if(rv && 'IntersectionObserver' in window){
+    var ro2 = new IntersectionObserver(function(e){ e.forEach(function(n){ if(n.isIntersecting){ root.querySelectorAll('.rate-row').forEach(function(c,i){ setTimeout(function(){ c.classList.add('vis'); }, i*120); }); fillBars(); ro2.disconnect(); } }); },{threshold:0.2});
+    ro2.observe(rv);
+  }
+  var pw = root.querySelector('.price-wrap');
+  if(pw && 'IntersectionObserver' in window){
+    var ro3 = new IntersectionObserver(function(e){ e.forEach(function(n){ if(n.isIntersecting){ root.querySelectorAll('.price-row').forEach(function(c,i){ setTimeout(function(){ c.classList.add('vis'); }, i*100); }); ro3.disconnect(); } }); },{threshold:0.15});
+    ro3.observe(pw);
+  }
+
+  /* TOC SMOOTH SCROLL */
+  root.querySelectorAll('.toc-item').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute('data-target'));
+      if(t){ var y = t.getBoundingClientRect().top + window.pageYOffset - 24; window.scrollTo({ top:y, behavior:'smooth' }); }
+    });
+  });
+
+  /* QUIZ */
+  window.yleAnswer = function(btn){
+    var block = btn.closest('.quiz-block');
+    block.querySelectorAll('.quiz-opt').forEach(function(o){ o.disabled=true; o.classList.remove('correct','wrong'); });
+    var ok = btn.getAttribute('data-correct') === 'true';
+    btn.classList.add(ok ? 'correct' : 'wrong');
+    if(!ok){ var right = block.querySelector('.quiz-opt[data-correct="true"]'); if(right) right.classList.add('correct'); }
+    var fb = block.querySelector('.quiz-fb');
+    fb.className = 'quiz-fb show ' + (ok ? 'ok' : 'no');
+    fb.textContent = ok ? '\u2713 Correct \u2014 that is the owner\u2019s answer.' : 'Not quite. Review the highlighted answer and connect it to the concept before moving on.';
+  };
+
+  /* MODULE STATE */
+  window.yleInt = function(card,type){
+    root.querySelectorAll('.int-card').forEach(function(c){ c.classList.remove('selected'); });
+    card.classList.add('selected');
+    try{ localStorage.setItem('nea_ch11_intention', type); }catch(e){}
+  };
+  window.yleFlip = function(card){
+    var t = card.querySelector('.shift-thinking');
+    card.classList.toggle('flipped');
+    if(t) t.textContent = card.classList.contains('flipped') ? t.getAttribute('data-new') : t.getAttribute('data-old');
+    try{ var s=[]; root.querySelectorAll('.shift-c').forEach(function(c,i){ if(c.classList.contains('flipped')) s.push(i); }); localStorage.setItem('nea_ch11_shifts', JSON.stringify(s)); }catch(e){}
+  };
+  window.yleCheck = function(item){
+    item.classList.toggle('checked');
+    try{ var s=[]; root.querySelectorAll('.need-card').forEach(function(c){ if(c.classList.contains('checked')) s.push(c.getAttribute('data-nd')); }); localStorage.setItem('nea_ch11_needs', JSON.stringify(s)); }catch(e){}
+  };
+  window.yleSave = function(key,val){
+    try{ localStorage.setItem('nea_ch11_'+key, val); }catch(e){}
+    var n = document.getElementById('wbSaved');
+    if(n){ n.classList.add('show'); clearTimeout(n._t); n._t = setTimeout(function(){ n.classList.remove('show'); }, 1800); }
+  };
+  try{
+    root.querySelectorAll('[data-key]').forEach(function(el){ var v = localStorage.getItem('nea_ch11_'+el.getAttribute('data-key')); if(v) el.value = v; });
+    var intent = localStorage.getItem('nea_ch11_intention');
+    if(intent){ var ie = document.getElementById('int-'+intent); if(ie) ie.classList.add('selected'); }
+    var shifts = JSON.parse(localStorage.getItem('nea_ch11_shifts') || '[]');
+    root.querySelectorAll('.shift-c').forEach(function(c,i){ if(shifts.indexOf(i)!==-1){ c.classList.add('flipped'); var t=c.querySelector('.shift-thinking'); if(t) t.textContent=t.getAttribute('data-new'); } });
+    var needs = JSON.parse(localStorage.getItem('nea_ch11_needs') || '[]');
+    root.querySelectorAll('.need-card').forEach(function(c){ if(needs.indexOf(c.getAttribute('data-nd'))!==-1) c.classList.add('checked'); });
+  }catch(e){}
+})();
+</script>
+<!-- =========================== PASTE END =========================== -->
+
+</body>
+</html>
